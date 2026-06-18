@@ -82,7 +82,7 @@ function DebugOverlay.new(options: Options?): Overlay
 	local opts: Options = options or {}
 	local self = setmetatable({
 		_interval = opts.refreshInterval or 0.5,
-		_position = opts.position or UDim2.fromOffset(8, 8),
+		_position = opts.position or UDim2.new(1, -8, 0, 8),
 		_visible = false,
 		_gui = nil :: ScreenGui?,
 		_container = nil :: Frame?,
@@ -307,7 +307,7 @@ local function ensureGui(self: any)
 
 	local container = Instance.new("Frame")
 	container.Name = "Container"
-	container.AnchorPoint = Vector2.zero
+	container.AnchorPoint = Vector2.new(1, 0)
 	container.Position = self._position
 	container.Size = UDim2.fromOffset(0, 0)
 	container.AutomaticSize = Enum.AutomaticSize.XY
