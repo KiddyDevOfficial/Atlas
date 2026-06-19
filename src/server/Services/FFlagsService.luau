@@ -18,12 +18,12 @@
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
-local Framework = require(ReplicatedStorage:WaitForChild("Framework"))
+local Atlas = require(ReplicatedStorage:WaitForChild("Atlas"))
 local Defaults = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("FFlags"))
 
-export type Class = Framework.FFlagsServiceClass
+export type Class = Atlas.FFlagsServiceClass
 
-local FFlagsService: Class = Framework.CreateFFlagsService({
+local FFlagsService: Class = Atlas.CreateFFlagsService({
 	Name = "FFlagsService",
 	Defaults = Defaults,
 })

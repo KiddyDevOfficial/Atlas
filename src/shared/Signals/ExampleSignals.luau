@@ -18,8 +18,8 @@
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
-local Framework = require(ReplicatedStorage:WaitForChild("Framework"))
-local GlobalSignals = Framework.GlobalSignals
+local Atlas = require(ReplicatedStorage:WaitForChild("Atlas"))
+local GlobalSignals = Atlas.GlobalSignals
 
 local Bank = GlobalSignals.Bank("Example")
 
@@ -30,6 +30,6 @@ export type PlayerStateChangedArgs = {
 }
 
 return {
-	--RoundStarted = Bank:Signal("RoundStarted") :: Framework.GlobalSignal<string>,
-	--PlayerStateChanged = Bank:Signal("PlayerStateChanged") :: Framework.GlobalSignal<PlayerStateChangedArgs>,
+	--RoundStarted = Bank:Signal("RoundStarted") :: Atlas.GlobalSignal<string>,
+	--PlayerStateChanged = Bank:Signal("PlayerStateChanged") :: Atlas.GlobalSignal<PlayerStateChangedArgs>,
 }

@@ -19,11 +19,11 @@
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
-local Framework = require(ReplicatedStorage:WaitForChild("Framework"))
+local Atlas = require(ReplicatedStorage:WaitForChild("Atlas"))
 
-export type Class = Framework.GlobalMessagingServiceClass
+export type Class = Atlas.GlobalMessagingServiceClass
 
-local GlobalMessagingService: Class = Framework.CreateGlobalMessagingService({
+local GlobalMessagingService: Class = Atlas.CreateGlobalMessagingService({
 	Name = "GlobalMessagingService",
 })
 

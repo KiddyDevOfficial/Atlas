@@ -1,8 +1,13 @@
 --!strict
+--[=[
+	@module DebugNet
+	Shared debug remotes for manually testing Atlas networking traffic.
+]=]
+
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
-local Framework = require(ReplicatedStorage:WaitForChild("Framework"))
-local Networking = Framework.Networking
+local Atlas = require(ReplicatedStorage:WaitForChild("Atlas"))
+local Networking = Atlas.Networking
 
 local Bank = Networking.Bank("Debug")
 
@@ -12,6 +17,6 @@ export type EchoResponse = {
 }
 
 return {
-	Ping = Bank:Event("Ping") :: Framework.NetworkEvent<string>,
-	Echo = Bank:Request("Echo") :: Framework.NetworkRequest<string, EchoResponse>,
+	Ping = Bank:Event("Ping") :: Atlas.NetworkEvent<string>,
+	Echo = Bank:Request("Echo") :: Atlas.NetworkRequest<string, EchoResponse>,
 }

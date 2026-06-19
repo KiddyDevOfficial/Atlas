@@ -16,11 +16,11 @@
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
-local Framework = require(ReplicatedStorage:WaitForChild("Framework"))
+local Atlas = require(ReplicatedStorage:WaitForChild("Atlas"))
 
-export type Class = Framework.FFlagsControllerClass
+export type Class = Atlas.FFlagsControllerClass
 
-local FFlagsController: Class = Framework.CreateFFlagsController({
+local FFlagsController: Class = Atlas.CreateFFlagsController({
 	Name = "FFlagsController",
 })
 

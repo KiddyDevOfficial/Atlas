@@ -1,6 +1,6 @@
 {
-  "name": "Framework",
+  "name": "Atlas",
   "tree": {
-    "$path": "src/Framework"
+    "$path": "src/Atlas"
   }
 }

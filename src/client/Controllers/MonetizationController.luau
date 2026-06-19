@@ -20,11 +20,11 @@
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
-local Framework = require(ReplicatedStorage:WaitForChild("Framework"))
+local Atlas = require(ReplicatedStorage:WaitForChild("Atlas"))
 
-export type Class = Framework.MonetizationControllerClass
+export type Class = Atlas.MonetizationControllerClass
 
-local MonetizationController: Class = Framework.CreateMonetizationController({
+local MonetizationController: Class = Atlas.CreateMonetizationController({
 	Name = "MonetizationController",
 })
 

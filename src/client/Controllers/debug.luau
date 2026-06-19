@@ -1,41 +1,43 @@
 --!strict
---[=[
-	@controller DebugController
-	Controller for the debug overlay.
-]=]
-
-local Framework = require("@game/ReplicatedStorage/Framework")
-local DataController = require("./DataController")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
+local Atlas = require(ReplicatedStorage:WaitForChild("Atlas"))
+local DataController = require(script.Parent.DataController)
+local InputController = require(script.Parent.InputController)
+
 local DebugController = {
-    Name = "DebugController",
-    Dependencies = { "DataController" },
+	Name = "DebugController",
+	Dependencies = { "DataController", "InputController" },
 }
 
 function DebugController:Init()
-    if not RunService:IsStudio() then -- only run in studio
-        return
-    end
+	if not RunService:IsStudio() then
+		return
+	end
+	InputController:bind("ToggleDebugOverlay", { Enum.KeyCode.P })
+end
 
-    DataController:WaitForData() -- yield until data is ready
+function DebugController:Start()
+	if not RunService:IsStudio() then
+		return
+	end
 
-    local logger = Framework.Log.new("Debug")
-    logger:info("Debug controller initialized")
+	DataController:WaitForData()
 
-    local input = Framework.Input.new()
-    input:bind("ToggleDebugOverlay", { Enum.KeyCode.P })
+	local logger = Atlas.Log.new("Debug")
+	logger:info("Debug controller initialized")
 
-    local debugOverlay = Framework.DebugOverlay.new()
-    debugOverlay:show()
+	local debugOverlay = Atlas.DebugOverlay.new()
+	debugOverlay:show()
 
-    debugOverlay:attachData(function()
-        return DataController:Get()
-    end)
+	debugOverlay:attachData(function()
+		return DataController:Get()
+	end)
 
-    input:onBegan("ToggleDebugOverlay", function()
-        debugOverlay:toggle()
-    end)
+	InputController:onBegan("ToggleDebugOverlay", function()
+		debugOverlay:toggle()
+	end)
 end
 
 return DebugController

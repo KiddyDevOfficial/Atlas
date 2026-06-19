@@ -1,11 +1,11 @@
 {
-  "name": "Framework",
+  "name": "Atlas",
   "tree": {
     "$className": "DataModel",
 
     "ReplicatedStorage": {
-      "Framework": {
-        "$path": "src/Framework"
+      "Atlas": {
+        "$path": "src/Atlas"
       },
       "Shared": {
         "$path": "src/shared"
